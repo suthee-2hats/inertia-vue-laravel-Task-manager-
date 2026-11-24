@@ -21,6 +21,14 @@ function toggleTask(taskId: number) {
     router.patch(`/tasks/${taskId}/toggle`)
 }
 
+function deleteTask(taskId: number) {
+    if (!confirm('Are you sure you want to delete this task?')) {
+        return
+    }
+
+    router.delete(`/tasks/${taskId}`)
+}
+
 const isEditing = ref(false)
 </script>
 
@@ -79,6 +87,14 @@ const isEditing = ref(false)
                 >
                     Edit
                 </button>
+                <button
+    type="button"
+    :aria-label="`Delete task: ${task.title}`"
+    class="rounded-lg border border-destructive px-4 py-2 text-sm font-medium text-destructive hover:bg-destructive/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    @click="deleteTask(task.id)"
+>
+    Delete
+</button>
             </div>
         </div>
 
