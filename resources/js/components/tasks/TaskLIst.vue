@@ -4,13 +4,17 @@ import TaskItem from '@/components/tasks/TaskItem.vue'
 
 interface Task {
     id: number
+    user_id?: number
     title: string
     description: string | null
-    is_completed: boolean
+    status: 'todo' | 'in_progress' | 'on_hold' | 'completed'
+    priority: 'low' | 'medium' | 'high'
+    start_date: string | null
+    due_date: string | null
+    completed_at: string | null
     created_at: string
     updated_at: string
 }
-
 defineProps<{
     tasks: Task[]
 }>()

@@ -70,7 +70,7 @@ defineProps<{
             </section>
 
             <!-- Task List Section -->
-            <section class="mt-7 rounded-xl border border-border bg-card p-5 shadow-sm sm:p-7">
+            <section class="mt-7 mb-9 rounded-xl border border-border bg-card p-5 shadow-sm sm:p-7">
                 <div class="mb-6">
                     <h2 class="text-lg font-semibold">
                         Your tasks
