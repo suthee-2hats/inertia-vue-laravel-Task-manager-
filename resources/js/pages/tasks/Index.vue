@@ -3,7 +3,22 @@
 
 import TaskForm from '@/components/tasks/TaskForm.vue';
 import TaskLIst from '@/components/tasks/TaskLIst.vue';
+import { dashboard } from '@/routes';
 
+defineOptions({
+    layout: {
+        breadcrumbs: [
+            {
+                title: 'Dashboard',
+                href: dashboard(),
+            },
+            {
+                title: 'Tasks',
+                href: '/tasks',
+            },
+        ],
+    },
+});
 
 interface Task {
     id: number
