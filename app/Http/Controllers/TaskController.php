@@ -8,28 +8,27 @@ use Inertia\Inertia;
 
 class TaskController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+        $user = $request->user();
+    
         return Inertia::render('tasks/Index', [
-            'tasks' => fn () => Task::latest()->get(),
-
+            'tasks' => fn () => $user->tasks()->latest()->get(),
+    
             'statistics' => fn () => [
-                'total' => Task::count(),
-
-                'completed' => Task::where(
-                    'status',
-                    'completed'
-                )->count(),
-
-                'in_progress' => Task::where(
-                    'status',
-                    'in_progress'
-                )->count(),
-
-                'pending' => Task::whereIn(
-                    'status',
-                    ['todo', 'on_hold']
-                )->count(),
+                'total' => $user->tasks()->count(),
+    
+                'completed' => $user->tasks()
+                    ->where('status', 'completed')
+                    ->count(),
+    
+                'in_progress' => $user->tasks()
+                    ->where('status', 'in_progress')
+                    ->count(),
+    
+                'pending' => $user->tasks()
+                    ->whereIn('status', ['todo', 'on_hold'])
+                    ->count(),
             ],
         ]);
     }
@@ -63,25 +62,25 @@ class TaskController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
-
+    
             'status' => 'required|in:todo,in_progress,on_hold,completed',
             'priority' => 'required|in:low,medium,high',
-
+    
             'start_date' => 'nullable|date',
             'due_date' => 'nullable|date|after_or_equal:start_date',
         ]);
-
+    
         $completedAt = null;
-
+    
         if ($validated['status'] === 'completed') {
             $completedAt = $task->completed_at ?? now();
         }
-
+    
         $task->update([
             ...$validated,
             'completed_at' => $completedAt,
         ]);
-
+    
         return redirect()->route('tasks.index');
     }
 
@@ -111,4 +110,16 @@ class TaskController extends Controller
 
         return redirect()->route('tasks.index');
     }
+    public function show(Request $request, Task $task)
+{
+    // Retrieve the task only if it belongs to the logged-in user.
+    $task = $request->user()
+        ->tasks()
+        ->whereKey($task->id)
+        ->firstOrFail();
+
+    return Inertia::render('tasks/Show', [
+        'task' => $task,
+    ]);
+}
 }

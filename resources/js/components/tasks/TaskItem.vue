@@ -1,7 +1,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { router } from '@inertiajs/vue3'
+import { router,Link } from '@inertiajs/vue3'
 import TaskForm from '@/components/tasks/TaskForm.vue'
 
 import {
@@ -112,11 +112,14 @@ function deleteTask() {
             <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
 
                 <div class="min-w-0">
-                    <h3
-                        class="break-words text-sm font-semibold"
-                        :class="{ 'text-muted-foreground line-through': task.status === 'completed' }"
-                    >
-                        {{ task.title }}
+                    <h3 class="break-words text-sm font-semibold">
+                        <Link
+                            :href="`/tasks/${task.id}`"
+                            class="hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            :class="{ 'text-muted-foreground line-through': task.status === 'completed' }"
+                        >
+                            {{ task.title }}
+                        </Link>
                     </h3>
 
                     <p
