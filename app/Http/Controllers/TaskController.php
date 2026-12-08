@@ -59,6 +59,8 @@ class TaskController extends Controller
 
     public function update(Request $request, Task $task)
     {
+        $task = $request->user()->tasks()->findOrFail($task->id);
+
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
@@ -104,8 +106,10 @@ class TaskController extends Controller
         return redirect()->route('tasks.index');
     }
 
-    public function destroy(Task $task)
+    public function destroy(Request $request, Task $task)
     {
+        $task = $request->user()->tasks()->findOrFail($task->id);
+
         $task->delete();
 
         return redirect()->route('tasks.index');

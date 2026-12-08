@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Task;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -12,7 +11,8 @@ class DashboardController extends Controller
     {
         $search = $request->query('search');
 
-        $tasks = Task::query()
+        $tasks = $request->user()
+            ->tasks()
             ->when($search, fn ($query, $searchTerm) => $query->where('title', 'like', "%{$searchTerm}%"))
             ->latest()
             ->get();
